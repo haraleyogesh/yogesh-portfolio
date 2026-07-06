@@ -8,12 +8,13 @@ export default function Projects() {
   const { isRecruiterTrack } = useContext(JourneyContext);
   const projects = [
     {
-      title: 'Crypto Dashboard',
-      description: 'A real-time cryptocurrency market dashboard featuring live data visualizations, interactive charting, responsive tables, and modular state management.',
-      tags: ['React', 'Tailwind CSS', 'REST APIs', 'Chart.js / Recharts'],
-      github: '#',
-      live: '#',
+      title: 'CryptoPulse',
+      description: 'Real-time cryptocurrency market dashboard built with React, Flask, and MongoDB. Features live price tracking for 50 coins via CoinGecko API, search/sort/filter, historical price charts (7d/30d/1y), and a persistent watchlist. Implements resilient caching with a stale-while-revalidate fallback strategy and transparent cache-status indicators to gracefully handle third-party API rate limits.',
+      tags: ['React', 'Flask', 'MongoDB', 'CoinGecko API', 'Tailwind CSS', 'Recharts'],
+      github: 'https://github.com/haraleyogesh/Cryptocurrency-Market-Board',
+      live: 'https://cryptocurrency-market-board.vercel.app',
       icon: <LineChart className="h-6 w-6 text-emerald-400" />,
+      image: '/cryptopulse.png',
       // Premium inline SVG mockup showing a mini dashboard line chart
       mockup: (
         <svg className="w-full h-full text-emerald-500/20" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -195,9 +196,25 @@ export default function Projects() {
             >
               
               {/* Graphic Mockup Area */}
-              <div className="relative aspect-[16/9] w-full bg-[#070b12] border-b border-gray-900 overflow-hidden flex items-center justify-center p-6 group-hover:bg-[#060910] transition-colors duration-300">
-                <div className="w-full h-full max-w-[280px] sm:max-w-[320px] transition-transform duration-500 group-hover:scale-105">
-                  {proj.mockup}
+              <div className="relative aspect-[16/9] w-full bg-[#070b12] border-b border-gray-900 overflow-hidden flex items-center justify-center group-hover:bg-[#060910] transition-colors duration-300">
+                <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                  {proj.image ? (
+                    <img 
+                      src={proj.image} 
+                      alt={proj.title} 
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = "https://raw.githubusercontent.com/haraleyogesh/Cryptocurrency-Market-Board/main/cryptopulse-thumbnail.png";
+                      }}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center p-6">
+                      <div className="max-w-[280px] sm:max-w-[320px]">
+                        {proj.mockup}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
