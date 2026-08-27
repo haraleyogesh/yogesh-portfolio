@@ -5,49 +5,64 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #000000;
   }
   
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
+    height: 6px;
   }
   
   ::-webkit-scrollbar-track {
-    background: #090d16;
+    background: #000000;
   }
   
   ::-webkit-scrollbar-thumb {
-    background: #1f2937;
-    border-radius: 4px;
+    background: #18181b;
+    border-radius: 3px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: #10b981;
+    background: #DE322D;
   }
 }
 
 @layer utilities {
-  /* Ambient glow effect */
-  .bg-glow-emerald {
-    filter: blur(120px);
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(0,0,0,0) 70%);
+  /* Ambient red glow effects */
+  .bg-glow-red {
+    filter: blur(140px);
+    background: radial-gradient(circle, rgba(222, 50, 45, 0.12) 0%, rgba(0,0,0,0) 70%);
   }
 
-  .bg-glow-indigo {
+  .bg-glow-zinc {
     filter: blur(120px);
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(0,0,0,0) 70%);
+    background: radial-gradient(circle, rgba(244, 244, 245, 0.04) 0%, rgba(0,0,0,0) 70%);
   }
 
-  /* Glassmorphism utility */
+  /* Structural minimalist border classes */
+  .border-stodio {
+    border-color: rgba(255, 255, 255, 0.04);
+  }
+
   .glass {
-    background: rgba(17, 24, 39, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(9, 9, 11, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
   }
   
-  /* Text gradient */
-  .text-gradient-emerald {
-    @apply bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-400 bg-clip-text text-transparent;
+  /* Marquee animation */
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }

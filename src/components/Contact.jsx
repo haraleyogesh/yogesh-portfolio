@@ -7,30 +7,30 @@ import { JourneyContext } from '../App';
 export default function Contact() {
   const { isRecruiterTrack } = useContext(JourneyContext);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle');
 
   const contactDetails = [
     {
-      icon: <Mail className="h-5 w-5 text-emerald-400" />,
-      label: 'Email Address',
+      icon: <Mail className="h-4.5 w-4.5 text-[#DE322D]" />,
+      label: 'Email',
       value: 'yogeshharale118@gmail.com',
       href: 'mailto:yogeshharale118@gmail.com'
     },
     {
-      icon: <Phone className="h-5 w-5 text-emerald-400" />,
-      label: 'Phone Number',
+      icon: <Phone className="h-4.5 w-4.5 text-[#DE322D]" />,
+      label: 'Phone',
       value: '+91 8010678454',
       href: 'tel:+918010678454'
     },
     {
-      icon: <Linkedin className="h-5 w-5 text-emerald-400" />,
-      label: 'LinkedIn Profile',
+      icon: <Linkedin className="h-4.5 w-4.5 text-[#DE322D]" />,
+      label: 'LinkedIn',
       value: 'linkedin.com/in/yogesh-harale-20b8922a3/',
       href: 'https://linkedin.com/in/yogesh-harale-20b8922a3/'
     },
     {
-      icon: <MapPin className="h-5 w-5 text-emerald-400" />,
-      label: 'Current Location',
+      icon: <MapPin className="h-4.5 w-4.5 text-[#DE322D]" />,
+      label: 'Location',
       value: 'Pune, Maharashtra, India',
       href: null
     }
@@ -55,12 +55,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#090d16]">
-      {/* Journey Stop Pin */}
-      <JourneyStop id="contact" label="Contact — Final Stop" stopNumber="06" />
+    <section id="contact" className="py-28 relative overflow-hidden bg-black border-b border-zinc-900/60">
+      {/* Journey Stop Checkpoint */}
+      <JourneyStop id="contact" label="Contact" stopNumber="06" />
 
-      {/* Background Orbits */}
-      <div className="absolute right-0 top-1/4 w-[35rem] h-[35rem] bg-glow-emerald rounded-full opacity-35 pointer-events-none" />
+      {/* Ambient background glows */}
+      <div className="absolute right-0 top-1/4 w-[35rem] h-[35rem] bg-glow-red rounded-full opacity-35 pointer-events-none" />
 
       <div className={`max-w-7xl mx-auto transition-all duration-500 relative z-10 ${
         isRecruiterTrack 
@@ -69,179 +69,143 @@ export default function Contact() {
       }`}>
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3"
-          >
-            <Mail className="h-3.5 w-3.5" />
-            <span>Get In Touch</span>
-          </motion.div>
+        <div className="text-left max-w-4xl mb-20">
+          <div className="flex items-center space-x-2 text-[#DE322D] font-mono text-[10px] uppercase tracking-widest mb-3">
+            <span>[06]</span>
+            <span>Contact</span>
+          </div>
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
-          >
-            Contact Me
-          </motion.h2>
-          <div className="w-12 h-1 bg-emerald-400 mx-auto mt-4 rounded-full" />
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight uppercase leading-[1.1]">
+            Let's build something <br />
+            exceptional together.
+          </h2>
         </div>
 
         {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch max-w-5xl">
           
           {/* Left Column: Direct Info */}
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-6"
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 flex flex-col justify-between space-y-8"
           >
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-white">Let's discuss a project</h3>
-              <p className="text-gray-400 text-sm font-light leading-relaxed">
-                Whether you have an interesting job opportunity, want to build a scaling platform, or have a simple feedback query, feel free to reach out. I will respond as soon as possible!
+            <div className="space-y-6">
+              <h3 className="text-base sm:text-lg font-bold text-white uppercase tracking-wider">
+                Direct Channels
+              </h3>
+              <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-light font-sans">
+                Feel free to drop me a message, send an email, or connect via LinkedIn. I am open to immediate full-time roles, data engineering contracts, or project consulting.
               </p>
             </div>
 
-            <div className="space-y-4 py-6">
+            <div className="space-y-4">
               {contactDetails.map((detail, idx) => (
                 <div 
-                  key={idx}
-                  className="flex items-center space-x-4 p-4 rounded-xl bg-gray-900/60 border border-gray-800/80 hover:border-emerald-500/20 hover:bg-gray-900 transition-all duration-300"
+                  key={idx} 
+                  className="flex items-center space-x-3.5 p-3 rounded bg-zinc-950/40 border border-zinc-900/60"
                 >
-                  <div className="p-3 rounded-lg bg-gray-950 border border-gray-800 flex items-center justify-center shrink-0">
+                  <div className="p-2.5 rounded bg-black border border-zinc-900 flex items-center justify-center shrink-0">
                     {detail.icon}
                   </div>
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase font-bold tracking-wider block">{detail.label}</span>
+                    <span className="text-[9px] text-zinc-500 block uppercase font-mono tracking-widest">{detail.label}</span>
                     {detail.href ? (
-                      <a href={detail.href} target={detail.href.startsWith('http') ? '_blank' : '_self'} className="text-sm font-medium text-gray-300 hover:text-emerald-400 transition-colors break-all">
+                      <a 
+                        href={detail.href} 
+                        target={detail.href.startsWith('http') ? '_blank' : undefined}
+                        rel="noreferrer"
+                        className="text-xs text-zinc-300 hover:text-[#DE322D] transition-colors font-medium break-all font-mono"
+                      >
                         {detail.value}
                       </a>
                     ) : (
-                      <span className="text-sm font-medium text-gray-300 break-all">{detail.value}</span>
+                      <span className="text-xs text-zinc-300 font-medium font-sans">{detail.value}</span>
                     )}
                   </div>
                 </div>
               ))}
             </div>
-
           </motion.div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Sleek Form */}
           <motion.div 
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7 bg-zinc-950/40 border border-zinc-900 p-6 sm:p-8 rounded flex flex-col justify-between"
           >
-            <div className="glass p-6 sm:p-8 rounded-2xl border-emerald-500/5 h-full flex flex-col justify-center">
-              
-              {status === 'success' ? (
-                <div className="text-center py-8 space-y-4">
-                  <div className="inline-flex p-3 rounded-full bg-emerald-500/10 text-emerald-400 mb-2">
-                    <CheckCircle className="h-10 w-10" />
-                  </div>
-                  <h4 className="text-xl font-bold text-white">Message Sent Successfully!</h4>
-                  <p className="text-gray-400 text-sm max-w-xs mx-auto leading-relaxed">
-                    Thank you for reaching out, Yogesh will be in touch with you shortly.
-                  </p>
-                  <button
-                    onClick={() => setStatus('idle')}
-                    className="mt-4 px-5 py-2 text-xs font-semibold bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 rounded-lg transition-colors"
-                  >
-                    Send another message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleFormSubmit} className="space-y-4">
-                  
-                  {/* Name field */}
-                  <div>
-                    <label htmlFor="name" className="text-xs font-semibold text-gray-400 block mb-1.5 uppercase tracking-wide">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="e.g. John Doe"
-                      className="w-full bg-[#0a0f1d] border border-gray-800 rounded-xl px-4 py-3 text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                      disabled={status === 'sending'}
-                    />
-                  </div>
+            <form onSubmit={handleFormSubmit} className="space-y-5">
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">Full Name</label>
+                <input 
+                  type="text" 
+                  id="name"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  placeholder="e.g. John Doe"
+                  className="w-full bg-black border border-zinc-900/60 focus:border-[#DE322D] text-zinc-200 text-xs sm:text-sm px-4 py-3 rounded outline-none transition-colors"
+                />
+              </div>
 
-                  {/* Email field */}
-                  <div>
-                    <label htmlFor="email" className="text-xs font-semibold text-gray-400 block mb-1.5 uppercase tracking-wide">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="e.g. john@example.com"
-                      className="w-full bg-[#0a0f1d] border border-gray-800 rounded-xl px-4 py-3 text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                      disabled={status === 'sending'}
-                    />
-                  </div>
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">Email Address</label>
+                <input 
+                  type="email" 
+                  id="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  placeholder="john@example.com"
+                  className="w-full bg-black border border-zinc-900/60 focus:border-[#DE322D] text-zinc-200 text-xs sm:text-sm px-4 py-3 rounded outline-none transition-colors"
+                />
+              </div>
 
-                  {/* Message field */}
-                  <div>
-                    <label htmlFor="message" className="text-xs font-semibold text-gray-400 block mb-1.5 uppercase tracking-wide">
-                      Your Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Hello Yogesh, I'd like to talk about..."
-                      className="w-full bg-[#0a0f1d] border border-gray-800 rounded-xl px-4 py-3 text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:border-emerald-500/60 transition-colors resize-none"
-                      disabled={status === 'sending'}
-                    />
-                  </div>
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">Your Message</label>
+                <textarea 
+                  id="message"
+                  name="message"
+                  required
+                  rows="4"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  placeholder="Tell me about your project or role..."
+                  className="w-full bg-black border border-zinc-900/60 focus:border-[#DE322D] text-zinc-200 text-xs sm:text-sm px-4 py-3 rounded outline-none transition-colors resize-none"
+                />
+              </div>
 
-                  {/* Button */}
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="w-full py-3.5 flex items-center justify-center space-x-2 text-sm font-semibold text-black bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 disabled:bg-emerald-500/50 rounded-xl shadow-lg shadow-emerald-500/10 hover:shadow-emerald-500/20 transition-all duration-300 mt-2"
-                  >
-                    {status === 'sending' ? (
-                      <>
-                        <span className="h-4 w-4 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
-                        <span>Sending message...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4" />
-                        <span>Send Message</span>
-                      </>
-                    )}
-                  </button>
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="w-full py-3.5 flex items-center justify-center space-x-2 text-xs font-mono uppercase tracking-widest text-black bg-[#DE322D] hover:bg-red-600 disabled:bg-zinc-800 disabled:text-zinc-500 rounded transition-all duration-300 shadow-md shadow-red-950/15"
+              >
+                <span>Send Message</span>
+                <Send className="h-3.5 w-3.5" />
+              </button>
+            </form>
 
-                </form>
-              )}
+            {/* Status alerts */}
+            {status === 'success' && (
+              <div className="mt-4 flex items-center space-x-2 p-3 bg-red-950/20 border border-[#DE322D]/40 text-[#DE322D] rounded text-xs font-mono uppercase tracking-wider">
+                <CheckCircle className="h-4.5 w-4.5 shrink-0" />
+                <span>Message delivered successfully!</span>
+              </div>
+            )}
 
-            </div>
+            {status === 'error' && (
+              <div className="mt-4 flex items-center space-x-2 p-3 bg-amber-950/20 border border-amber-500/40 text-amber-500 rounded text-xs font-mono uppercase tracking-wider">
+                <AlertCircle className="h-4.5 w-4.5 shrink-0" />
+                <span>Message sending failed. Please retry.</span>
+              </div>
+            )}
+
           </motion.div>
 
         </div>

@@ -7,12 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        darkBg: '#090d16',      // Very rich black-blue slate
-        darkCard: '#111827',    // Zinc 900
-        darkBorder: '#1f2937',  // Zinc 800
+        darkBg: '#000000',
+        darkCard: '#09090b',
+        darkBorder: '#18181b',
+        stodioRed: '#DE322D',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Geist', 'Inter', 'sans-serif'],
+        mono: ['Geist Mono', 'monospace'],
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

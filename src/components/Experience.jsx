@@ -1,11 +1,12 @@
 import React, { useContext } from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, Award, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import JourneyStop from './JourneyStop';
 import { JourneyContext } from '../App';
 
 export default function Experience() {
   const { isRecruiterTrack } = useContext(JourneyContext);
+
   const experiences = [
     {
       role: 'Full Stack Developer Intern',
@@ -22,12 +23,12 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#070b12]">
-      {/* Journey Stop Pin */}
+    <section id="experience" className="py-28 relative overflow-hidden bg-black border-b border-zinc-900/60">
+      {/* Journey Stop Checkpoint */}
       <JourneyStop id="experience" label="Experience" stopNumber="03" />
 
-      {/* Background radial effects */}
-      <div className="absolute right-0 top-1/4 w-[35rem] h-[35rem] bg-glow-emerald rounded-full opacity-30 pointer-events-none" />
+      {/* Ambient background glows */}
+      <div className="absolute right-0 top-1/4 w-[30rem] h-[30rem] bg-glow-zinc rounded-full opacity-35 pointer-events-none" />
 
       <div className={`max-w-7xl mx-auto transition-all duration-500 relative z-10 ${
         isRecruiterTrack 
@@ -36,106 +37,84 @@ export default function Experience() {
       }`}>
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3"
-          >
-            <Briefcase className="h-3.5 w-3.5" />
-            <span>Career Journey</span>
-          </motion.div>
+        <div className="text-left max-w-4xl mb-20">
+          <div className="flex items-center space-x-2 text-[#DE322D] font-mono text-[10px] uppercase tracking-widest mb-3">
+            <span>[03]</span>
+            <span>Experience</span>
+          </div>
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
-          >
-            Work Experience
-          </motion.h2>
-          <div className="w-12 h-1 bg-emerald-400 mx-auto mt-4 rounded-full" />
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight uppercase leading-[1.1]">
+            Professional & <br />
+            Practical Journey.
+          </h2>
         </div>
 
         {/* Timeline block */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           {experiences.map((exp, idx) => (
             <motion.div 
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative pl-8 sm:pl-10 border-l border-gray-800 pb-4"
+              className="relative pl-6 sm:pl-8 border-l border-zinc-900 pb-4"
             >
-              {/* Timeline marker icon */}
-              <div className="absolute left-0 top-1.5 -translate-x-1/2 p-2 rounded-full bg-gray-900 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center shadow-lg shadow-emerald-500/10">
-                <Briefcase className="h-4 w-4" />
+              {/* Timeline marker node dot */}
+              <div className="absolute left-0 top-2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-black border border-[#DE322D] flex items-center justify-center">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DE322D]" />
               </div>
 
               {/* Experience Card */}
-              <div className="glass p-6 sm:p-8 rounded-2xl border-emerald-500/5 hover:border-emerald-500/25 transition-all duration-300">
+              <div className="bg-zinc-950/40 p-6 sm:p-8 rounded border border-zinc-900 hover:border-[#DE322D]/40 transition-all duration-300 group">
                 
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
                   <div>
-                    <h3 className="text-xl font-bold text-white tracking-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-white uppercase tracking-wider group-hover:text-[#DE322D] transition-colors">
                       {exp.role}
                     </h3>
-                    <div className="flex items-center space-x-1.5 text-emerald-400 font-medium text-sm mt-0.5">
-                      <span>{exp.company}</span>
-                      <span className="text-gray-600">•</span>
-                      <span className="flex items-center text-xs text-gray-500">
-                        <MapPin className="h-3 w-3 mr-1" />
+                    <div className="flex flex-wrap items-center gap-2 text-zinc-400 font-medium text-xs mt-1">
+                      <span className="text-[#DE322D] font-mono">{exp.company}</span>
+                      <span className="text-zinc-800">•</span>
+                      <span className="flex items-center text-[10px] text-zinc-500 font-mono uppercase tracking-widest">
+                        <MapPin className="h-3.5 w-3.5 mr-1 text-zinc-600" />
                         {exp.location}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center text-xs font-semibold text-gray-400 bg-gray-900 border border-gray-800 px-3 py-1.5 rounded-full w-fit">
-                    <Calendar className="h-3.5 w-3.5 mr-1.5 text-emerald-400" />
+                  <div className="flex items-center text-[10px] font-mono uppercase tracking-widest text-zinc-400 bg-black border border-zinc-900 px-3 py-1 rounded w-fit shrink-0">
+                    <Calendar className="h-3.5 w-3.5 mr-1.5 text-[#DE322D]" />
                     <span>{exp.duration}</span>
                   </div>
                 </div>
 
-                {/* Achievements List */}
-                <ul className="space-y-3.5 mb-6 text-gray-400 text-sm font-light">
+                {/* Highlights List */}
+                <ul className="space-y-3.5 mb-8">
                   {exp.highlights.map((highlight, hIdx) => (
-                    <li key={hIdx} className="flex items-start">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 mr-3 mt-0.5 shrink-0" />
+                    <li key={hIdx} className="flex items-start text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">
+                      <CheckCircle2 className="h-4.5 w-4.5 text-[#DE322D] mr-3 shrink-0 mt-0.5" />
                       <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
 
-                {/* Tech tags */}
-                <div className="border-t border-gray-900 pt-4">
-                  <span className="text-[11px] text-gray-500 block uppercase font-bold tracking-wider mb-2">Technologies Used:</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {exp.tags.map((tag, tIdx) => (
-                      <span 
-                        key={tIdx}
-                        className="text-xs px-2.5 py-1 rounded bg-[#0b101b] border border-gray-800 text-gray-400 hover:text-emerald-400 hover:border-emerald-500/20 transition-all duration-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                {/* Technology tags */}
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-900/60">
+                  {exp.tags.map((tag, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="text-[9px] px-2.5 py-1 rounded bg-black border border-zinc-900/60 text-zinc-500 font-mono uppercase tracking-wider hover:text-white hover:border-zinc-700 transition-all duration-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
               </div>
-
             </motion.div>
           ))}
-          
-          {/* Timeline end cap */}
-          <div className="pl-8 sm:pl-10 relative">
-            <div className="absolute left-0 top-0 -translate-x-1/2 p-1.5 rounded-full bg-gray-800 border border-gray-900" />
-            <div className="text-xs font-medium text-gray-600 pl-4 py-1">Beginning of Career Journey</div>
-          </div>
         </div>
 
       </div>

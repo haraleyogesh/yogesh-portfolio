@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Menu, X, Terminal, ChevronRight, Bus } from 'lucide-react';
+import { Menu, X, Terminal, ChevronRight, Settings } from 'lucide-react';
 import { JourneyContext } from '../App';
 
 export default function Navbar() {
@@ -11,7 +11,7 @@ export default function Navbar() {
   const navItems = [
     { label: 'Home', id: 'home' },
     { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
+    { label: 'Capabilities', id: 'skills' },
     { label: 'Experience', id: 'experience' },
     { label: 'Projects', id: 'projects' },
     { label: 'Education', id: 'education' },
@@ -22,7 +22,6 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Simple active section detection
       const scrollPosition = window.scrollY + 160;
       for (const item of navItems) {
         const el = document.getElementById(item.id);
@@ -53,17 +52,18 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? 'glass py-4 shadow-lg' : 'bg-transparent py-6'
+      scrolled ? 'glass border-b border-zinc-900/60 py-4 shadow-lg shadow-black/30' : 'bg-transparent py-6'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
+          
           {/* Logo */}
           <div className="flex items-center space-x-2 cursor-pointer group" onClick={() => handleNavClick('home')}>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20 transition-all duration-300">
-              <Terminal className="h-5 w-5" />
+            <div className="p-2 rounded bg-zinc-950 border border-zinc-900 text-[#DE322D] group-hover:bg-[#DE322D] group-hover:text-white transition-all duration-350">
+              <Terminal className="h-4.5 w-4.5" />
             </div>
-            <span className="font-bold text-lg tracking-tight text-white flex items-center">
-              Yogesh<span className="text-emerald-400 font-mono">.dev</span>
+            <span className="font-bold text-lg tracking-tight text-white font-sans uppercase">
+              Yogesh<span className="text-[#DE322D]">.dev</span>
             </span>
           </div>
 
@@ -73,36 +73,37 @@ export default function Navbar() {
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg hover:text-white ${
+                className={`relative px-3.5 py-1.5 text-xs font-mono uppercase tracking-widest transition-all duration-300 rounded hover:text-white ${
                   activeSection === item.id 
-                    ? 'text-emerald-400 bg-emerald-500/5' 
-                    : 'text-gray-400 hover:bg-gray-800/30'
+                    ? 'text-[#DE322D] font-bold' 
+                    : 'text-zinc-400'
                 }`}
               >
                 {item.label}
                 {activeSection === item.id && (
-                  <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-emerald-400 rounded-full" />
+                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[1.5px] bg-[#DE322D]" />
                 )}
               </button>
             ))}
-            {/* Recruiter Route Toggle */}
+
+            {/* Developer HUD Toggle */}
             <button
               onClick={() => setIsRecruiterTrack(!isRecruiterTrack)}
-              className={`ml-2 px-3 py-1.5 flex items-center space-x-1.5 text-xs font-mono tracking-wider rounded-lg transition-all duration-300 border ${
+              className={`ml-3 px-3 py-1.5 flex items-center space-x-1.5 text-[10px] font-mono tracking-widest uppercase rounded border transition-all duration-300 ${
                 isRecruiterTrack 
-                  ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.3)]' 
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
+                  ? 'bg-[#DE322D]/10 border-[#DE322D]/35 text-[#DE322D] shadow-[0_0_8px_rgba(222,50,45,0.25)]' 
+                  : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
               }`}
             >
-              <Bus className="h-3.5 w-3.5" />
-              <span>RECRUITER TRACK: {isRecruiterTrack ? 'ON' : 'OFF'}</span>
+              <Settings className={`h-3.5 w-3.5 ${isRecruiterTrack ? 'animate-spin' : ''}`} style={{ animationDuration: '3s' }} />
+              <span>DEV.HUD: {isRecruiterTrack ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
               onClick={() => handleNavClick('contact')}
-              className="ml-4 px-4 py-2 text-sm font-medium text-black bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 rounded-lg shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 hover:-translate-y-0.5 transition-all duration-300"
+              className="ml-4 border border-[#DE322D] text-white hover:text-black bg-transparent hover:bg-[#DE322D] px-4.5 py-2 text-xs font-mono uppercase tracking-wider rounded transition-all duration-300 shadow-md shadow-red-950/10 hover:shadow-red-500/25"
             >
-              Hire Me
+              Let's Talk
             </button>
           </div>
 
@@ -110,10 +111,10 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800/50 transition-colors"
+              className="p-2 rounded text-zinc-400 hover:text-white hover:bg-zinc-950/80 transition-colors"
               aria-label="Toggle menu"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isOpen ? <X className="h-5.5 w-5.5" /> : <Menu className="h-5.5 w-5.5" />}
             </button>
           </div>
         </div>
@@ -121,51 +122,51 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div className={`md:hidden transition-all duration-300 ease-in-out ${
-        isOpen ? 'max-h-screen opacity-100 border-b border-gray-800 bg-darkBg/95 backdrop-blur-lg' : 'max-h-0 opacity-0 pointer-events-none overflow-hidden'
+        isOpen ? 'max-h-screen opacity-100 border-b border-zinc-900 bg-black/95 backdrop-blur-lg' : 'max-h-0 opacity-0 pointer-events-none overflow-hidden'
       }`}>
-        <div className="px-2 pt-2 pb-6 space-y-1 sm:px-3">
+        <div className="px-3 pt-2 pb-6 space-y-1 sm:px-4">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className={`w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-colors ${
+              className={`w-full flex items-center justify-between px-3.5 py-3 text-sm font-mono uppercase tracking-widest rounded transition-colors ${
                 activeSection === item.id
-                  ? 'text-emerald-400 bg-emerald-500/5'
-                  : 'text-gray-300 hover:bg-gray-800/40 hover:text-white'
+                  ? 'text-[#DE322D] bg-[#DE322D]/5 font-bold'
+                  : 'text-zinc-300 hover:bg-zinc-950 hover:text-white'
               }`}
             >
               <span>{item.label}</span>
               <ChevronRight className={`h-4 w-4 transition-transform duration-300 ${
-                activeSection === item.id ? 'translate-x-1 text-emerald-400' : 'text-gray-600'
+                activeSection === item.id ? 'translate-x-1 text-[#DE322D]' : 'text-zinc-600'
               }`} />
             </button>
           ))}
-          <div className="px-4 py-2">
+          <div className="px-3.5 py-2.5">
             <button
               onClick={() => {
                 setIsOpen(false);
                 setIsRecruiterTrack(!isRecruiterTrack);
               }}
-              className={`w-full py-3 px-4 flex items-center justify-between text-sm font-mono tracking-wider rounded-lg transition-all border ${
+              className={`w-full py-3 px-4 flex items-center justify-between text-xs font-mono tracking-widest uppercase rounded border transition-all ${
                 isRecruiterTrack 
-                  ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.3)]' 
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                  ? 'bg-[#DE322D]/10 border-[#DE322D]/35 text-[#DE322D] shadow-[0_0_8px_rgba(222,50,45,0.25)]' 
+                  : 'bg-zinc-950 border-zinc-800 text-zinc-400'
               }`}
             >
               <span className="flex items-center space-x-2">
-                <Bus className="h-4 w-4" />
-                <span>Recruiter Track</span>
+                <Settings className="h-4 w-4" />
+                <span>Developer HUD</span>
               </span>
-              <span className="text-xs font-bold">{isRecruiterTrack ? 'ENABLED' : 'DISABLED'}</span>
+              <span className="text-[10px] font-bold">{isRecruiterTrack ? 'ACTIVE' : 'INACTIVE'}</span>
             </button>
           </div>
 
-          <div className="px-4 pt-2">
+          <div className="px-3.5 pt-2">
             <button
               onClick={() => handleNavClick('contact')}
-              className="w-full py-3 px-4 text-center text-sm font-medium text-black bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 rounded-lg shadow-md hover:shadow-lg transition-all"
+              className="w-full py-3 px-4 text-center text-xs font-mono uppercase tracking-widest text-black bg-[#DE322D] hover:bg-red-600 rounded transition-all"
             >
-              Hire Me
+              Let's Talk
             </button>
           </div>
         </div>

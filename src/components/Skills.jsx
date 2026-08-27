@@ -6,35 +6,42 @@ import { JourneyContext } from '../App';
 
 export default function Skills() {
   const { isRecruiterTrack } = useContext(JourneyContext);
+
   const skillCategories = [
     {
       title: 'Programming Languages',
-      icon: <Terminal className="h-6 w-6 text-emerald-400" />,
+      number: '[01]',
+      icon: <Terminal className="h-5 w-5 text-[#DE322D]" />,
       skills: ['Java (Core & Advanced)', 'Python', 'C', 'C++', 'SQL'],
     },
     {
-      title: 'Backend & APIs',
-      icon: <Cpu className="h-6 w-6 text-emerald-400" />,
+      title: 'Backend Frameworks',
+      number: '[02]',
+      icon: <Cpu className="h-5 w-5 text-[#DE322D]" />,
       skills: ['Django', 'Flask', 'REST APIs', 'Spring Framework (Java)'],
     },
     {
-      title: 'Frontend Development',
-      icon: <Layers className="h-6 w-6 text-emerald-400" />,
+      title: 'Frontend & UI',
+      number: '[03]',
+      icon: <Layers className="h-5 w-5 text-[#DE322D]" />,
       skills: ['HTML & CSS', 'JavaScript', 'React', 'Bootstrap', 'Tailwind CSS'],
     },
     {
       title: 'Cloud & Big Data',
-      icon: <Cloud className="h-6 w-6 text-emerald-400" />,
+      number: '[04]',
+      icon: <Cloud className="h-5 w-5 text-[#DE322D]" />,
       skills: ['Databricks', 'Apache Spark', 'Cloud Storage Systems'],
     },
     {
       title: 'Databases',
-      icon: <Database className="h-6 w-6 text-emerald-400" />,
+      number: '[05]',
+      icon: <Database className="h-5 w-5 text-[#DE322D]" />,
       skills: ['MySQL', 'MongoDB'],
     },
     {
-      title: 'Tools & Operating Systems',
-      icon: <Settings className="h-6 w-6 text-emerald-400" />,
+      title: 'Tools & OS',
+      number: '[06]',
+      icon: <Settings className="h-5 w-5 text-[#DE322D]" />,
       skills: ['Git & GitHub', 'Jupyter Notebook', 'Postman API Tool', 'Windows', 'Linux'],
     },
   ];
@@ -44,27 +51,27 @@ export default function Skills() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.08,
       },
     },
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 15 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 15 },
+      transition: { type: 'spring', stiffness: 90, damping: 16 },
     },
   };
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-[#090d16]">
-      {/* Journey Stop Pin */}
-      <JourneyStop id="skills" label="Skills & Tech" stopNumber="02" />
+    <section id="skills" className="py-28 relative overflow-hidden bg-black border-b border-zinc-900/60">
+      {/* Journey Stop Checkpoint */}
+      <JourneyStop id="skills" label="Capabilities" stopNumber="02" />
 
-      {/* Background Orbits */}
-      <div className="absolute left-0 bottom-1/4 w-[25rem] h-[25rem] bg-glow-emerald rounded-full opacity-40 pointer-events-none" />
+      {/* Ambient background glows */}
+      <div className="absolute left-0 bottom-1/4 w-[30rem] h-[30rem] bg-glow-zinc rounded-full opacity-40 pointer-events-none" />
 
       <div className={`max-w-7xl mx-auto transition-all duration-500 relative z-10 ${
         isRecruiterTrack 
@@ -73,28 +80,16 @@ export default function Skills() {
       }`}>
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3"
-          >
-            <Cpu className="h-3.5 w-3.5" />
-            <span>Core Expertise</span>
-          </motion.div>
+        <div className="text-left max-w-4xl mb-20">
+          <div className="flex items-center space-x-2 text-[#DE322D] font-mono text-[10px] uppercase tracking-widest mb-3">
+            <span>[02]</span>
+            <span>Capabilities</span>
+          </div>
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
-          >
-            Technical Skills
-          </motion.h2>
-          <div className="w-12 h-1 bg-emerald-400 mx-auto mt-4 rounded-full" />
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight uppercase leading-[1.1]">
+            Core Technical & <br />
+            Engineering Expertise.
+          </h2>
         </div>
 
         {/* Skills Cards Grid */}
@@ -109,28 +104,35 @@ export default function Skills() {
             <motion.div
               key={idx}
               variants={cardVariants}
-              className="glass hover:border-emerald-500/30 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1 group"
+              className="bg-zinc-950/40 border border-zinc-900 p-6 rounded hover:border-[#DE322D]/40 transition-all duration-300 group flex flex-col justify-between min-h-[220px]"
             >
               {/* Category Header */}
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="p-3 rounded-xl bg-gray-900 border border-gray-800 text-emerald-400 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/20 transition-all duration-300">
-                  {category.icon}
-                </div>
-                <h3 className="font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
-                  {category.title}
-                </h3>
-              </div>
-
-              {/* Skills List */}
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="px-3 py-1.5 rounded-lg bg-gray-900/80 hover:bg-emerald-500/10 text-gray-300 hover:text-emerald-400 border border-gray-800/80 hover:border-emerald-500/20 text-xs font-medium tracking-wide transition-all duration-300 cursor-default"
-                  >
-                    {skill}
+              <div>
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-900">
+                  <div className="flex items-center space-x-3">
+                    <div className="p-2 rounded bg-black border border-zinc-900 text-[#DE322D] transition-all duration-350">
+                      {category.icon}
+                    </div>
+                    <h3 className="font-bold text-xs uppercase tracking-wider text-white group-hover:text-[#DE322D] transition-colors">
+                      {category.title}
+                    </h3>
+                  </div>
+                  <span className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                    {category.number}
                   </span>
-                ))}
+                </div>
+
+                {/* Skills List */}
+                <div className="flex flex-wrap gap-1.5">
+                  {category.skills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="px-2.5 py-1 rounded bg-black text-zinc-400 border border-zinc-900/60 font-mono text-[10px] tracking-wide transition-all duration-300 hover:text-white hover:border-zinc-700 cursor-default"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
 
             </motion.div>

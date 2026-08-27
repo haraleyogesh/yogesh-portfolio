@@ -6,6 +6,7 @@ import { JourneyContext } from '../App';
 
 export default function Education() {
   const { isRecruiterTrack } = useContext(JourneyContext);
+  
   const educationList = [
     {
       degree: 'Master of Computer Application (MCA)',
@@ -24,12 +25,12 @@ export default function Education() {
   ];
 
   return (
-    <section id="education" className="py-24 relative overflow-hidden bg-[#070b12]">
-      {/* Journey Stop Pin */}
+    <section id="education" className="py-28 relative overflow-hidden bg-black border-b border-zinc-900/60">
+      {/* Journey Stop Checkpoint */}
       <JourneyStop id="education" label="Education" stopNumber="05" />
 
-      {/* Background glow overlay */}
-      <div className="absolute left-0 bottom-1/4 w-[30rem] h-[30rem] bg-glow-indigo rounded-full opacity-35 pointer-events-none" />
+      {/* Ambient background glows */}
+      <div className="absolute left-0 bottom-1/4 w-[30rem] h-[30rem] bg-glow-zinc rounded-full opacity-35 pointer-events-none" />
 
       <div className={`max-w-7xl mx-auto transition-all duration-500 relative z-10 ${
         isRecruiterTrack 
@@ -38,69 +39,57 @@ export default function Education() {
       }`}>
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3"
-          >
-            <GraduationCap className="h-3.5 w-3.5" />
-            <span>Academic Background</span>
-          </motion.div>
+        <div className="text-left max-w-4xl mb-20">
+          <div className="flex items-center space-x-2 text-[#DE322D] font-mono text-[10px] uppercase tracking-widest mb-3">
+            <span>[05]</span>
+            <span>Education</span>
+          </div>
           
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-bold text-white tracking-tight"
-          >
-            Education
-          </motion.h2>
-          <div className="w-12 h-1 bg-emerald-400 mx-auto mt-4 rounded-full" />
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight uppercase leading-[1.1]">
+            Academic & <br />
+            Theoretical Foundation.
+          </h2>
         </div>
 
         {/* Education List Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
           {educationList.map((edu, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass p-6 sm:p-8 rounded-2xl border-emerald-500/5 hover:border-emerald-500/20 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group"
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="bg-zinc-950/40 p-6 sm:p-8 rounded border border-zinc-900 hover:border-[#DE322D]/40 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between min-h-[220px]"
             >
-              {/* Top ambient color bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-indigo-500 opacity-60" />
+              {/* Top ambient color highlight line */}
+              <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-[#DE322D] opacity-40 group-hover:opacity-100 transition-opacity" />
 
               <div className="flex items-start space-x-4 mb-4">
-                <div className="p-3 rounded-xl bg-gray-900 border border-gray-800 text-emerald-400 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/20 transition-all duration-300">
-                  <BookOpen className="h-6 w-6" />
+                <div className="p-2.5 rounded bg-black border border-zinc-900 text-[#DE322D] shrink-0">
+                  <BookOpen className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
+                  <h3 className="font-bold text-sm sm:text-base uppercase tracking-wider text-white group-hover:text-[#DE322D] transition-colors">
                     {edu.degree}
                   </h3>
-                  <p className="text-gray-400 text-sm mt-0.5">{edu.institution}</p>
+                  <p className="text-zinc-500 text-xs mt-0.5 font-mono uppercase tracking-widest">{edu.institution}</p>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <p className="text-gray-400 text-sm leading-relaxed font-light">
+                <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-light font-sans">
                   {edu.details}
                 </p>
 
-                <div className="flex items-center justify-between border-t border-gray-900 pt-4 text-xs font-semibold text-gray-500">
+                <div className="flex items-center justify-between border-t border-zinc-900/60 pt-4 text-[10px] font-mono uppercase tracking-widest text-zinc-500">
                   <div className="flex items-center">
-                    <Calendar className="h-3.5 w-3.5 mr-1.5 text-emerald-400" />
+                    <Calendar className="h-3.5 w-3.5 mr-1.5 text-[#DE322D]" />
                     <span>{edu.duration}</span>
                   </div>
-                  
-                  <div className="flex items-center px-2.5 py-1 rounded bg-[#0b101b] border border-gray-800 text-emerald-400 font-mono">
-                    <Award className="h-3.5 w-3.5 mr-1.5" />
+
+                  <div className="flex items-center">
+                    <Award className="h-3.5 w-3.5 mr-1.5 text-[#DE322D]" />
                     <span>{edu.grade}</span>
                   </div>
                 </div>
